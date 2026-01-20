@@ -394,20 +394,3 @@ function LegendIcon(props: { label: string; icon: string }) {
     </div>
   );
 }
-
-function LegendBadge(props: { label: string; color: string }) {
-  return (
-    <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
-      <div
-        style={{
-          width: 10,
-          height: 10,
-          borderRadius: 4,
-          background: props.color,
-          boxShadow: "0 0 0 2px rgba(0,0,0,0.18)",
-        }}
-      />
-      <span>{props.label}</span>
-    </div>
-  );
-}

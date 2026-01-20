@@ -15,8 +15,6 @@ import { make13x13Grid } from "../utils/handGrid";
 
 const SEAT_ORDER = ["UTG", "UTG+1", "UTG+2", "LJ", "HJ", "CO", "BTN", "SB", "BB"] as const;
 
-type Seat = (typeof SEAT_ORDER)[number];
-
 type HoverMeta = {
   title: string;
   subtitle: string;
@@ -1246,7 +1244,9 @@ export default function Screen3RangeAdjust() {
   const [rep, setRep] = useState<PreflopRep | null>(null);
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const [showDefaultOverlay, setShowDefaultOverlay] = useState(true);
+  // NOTE: we currently don't toggle this in the UI, but we keep it as a state value
+  // so it can be wired back up later without changing HandMatrix props.
+  const [showDefaultOverlay] = useState(true);
 
   // NEW: Train/Study mode
   const [mode, setMode] = useState<TrainerMode>("train");
@@ -1744,34 +1744,6 @@ export default function Screen3RangeAdjust() {
           onClose={() => setStudyCategory(null)}
         />
       ) : null}
-    </div>
-  );
-}
-
-function DeltaPill(props: { label: string; count: number; color: string }) {
-  return (
-    <div
-      style={{
-        display: "flex",
-        gap: 8,
-        alignItems: "center",
-        padding: "6px 10px",
-        borderRadius: 999,
-        border: "1px solid rgba(255,255,255,0.10)",
-        background: "rgba(0,0,0,0.20)",
-      }}
-    >
-      <div
-        style={{
-          width: 9,
-          height: 9,
-          borderRadius: 999,
-          background: props.color,
-          boxShadow: "0 0 0 2px rgba(0,0,0,0.20)",
-        }}
-      />
-      <div style={{ fontSize: 12, fontWeight: 950, color: "rgba(245,245,245,0.92)" }}>{props.label}</div>
-      <div style={{ fontSize: 12, color: "rgba(200,205,215,0.92)", fontWeight: 800 }}>{props.count}</div>
     </div>
   );
 }

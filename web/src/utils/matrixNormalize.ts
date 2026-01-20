@@ -25,8 +25,9 @@ export function normalizeMatrixState(matrix: MatrixState): MatrixState {
     current_actions[token] = cur ?? def;
   }
 
-  const allowed = matrix.allowed_actions?.length ? matrix.allowed_actions : ["FOLD"];
-  const allowed_actions = allowed.includes("FOLD") ? allowed : (["FOLD", ...allowed] as TileAction[]);
+  // Keep strict typing here so production builds (tsc) don't fail on widened string[] inference.
+  const allowed: TileAction[] = matrix.allowed_actions?.length ? matrix.allowed_actions : ["FOLD"];
+  const allowed_actions: TileAction[] = allowed.includes("FOLD") ? allowed : ["FOLD", ...allowed];
 
   return {
     ...matrix,
